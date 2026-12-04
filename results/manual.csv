@@ -1,0 +1,86 @@
+file,json,simplejson,orjson,ujson,rapidjson,node,level1,level2,json_detail,simplejson_detail,orjson_detail,ujson_detail,rapidjson_detail,node_detail
+TC-ENC-01.json,ACCEPT,ACCEPT,REJECT,REJECT,REJECT,REJECT,YES,no,"[('num', '1')]","[('num', '1')]",JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-ENC-02.json,REJECT,REJECT,REJECT,REJECT,REJECT,ACCEPT,YES,no,UnicodeDecodeError,UnicodeDecodeError,JSONDecodeError,JSONDecodeError,UnicodeDecodeError,'�'
+TC-ENC-03.json,REJECT,REJECT,REJECT,REJECT,REJECT,ACCEPT,YES,no,UnicodeDecodeError,UnicodeDecodeError,JSONDecodeError,JSONDecodeError,UnicodeDecodeError,'�'
+TC-ENC-04.json,REJECT,REJECT,REJECT,REJECT,REJECT,ACCEPT,YES,no,UnicodeDecodeError,UnicodeDecodeError,JSONDecodeError,JSONDecodeError,UnicodeDecodeError,'��'
+TC-ENC-05.json,ACCEPT,REJECT,REJECT,ACCEPT,REJECT,ACCEPT,YES,YES,'\ud800',UnicodeDecodeError,JSONDecodeError,'\ud800',UnicodeDecodeError,'���'
+TC-ENC-06.json,ACCEPT,REJECT,REJECT,REJECT,REJECT,REJECT,YES,no,"[('num', '1')]",JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-ENC-07.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,UnicodeDecodeError,UnicodeDecodeError,JSONDecodeError,JSONDecodeError,UnicodeDecodeError,SyntaxError
+TC-LIT-01.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,True,True,True,True,True,True
+TC-LIT-02.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,False,False,False,False,False,False
+TC-LIT-03.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,None,None,None,None,None,None
+TC-LIT-04.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"[('num', '1')]","[('num', '1')]","[('num', '1')]","[('num', '1')]","[('num', '1')]","[('num', '1')]"
+TC-LIT-05.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-LIT-06.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-LIT-07.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-LIT-08.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-LIT-09.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-LIT-10.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-NUM-01.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '42')","('num', '42')","('num', '42')","('num', '42')","('num', '42')","('num', '42')"
+TC-NUM-02.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '-42')","('num', '-42')","('num', '-42')","('num', '-42')","('num', '-42')","('num', '-42')"
+TC-NUM-03.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '0')","('num', '0')","('num', '0')","('num', '0')","('num', '0')","('num', '0')"
+TC-NUM-04.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '0')","('num', '0')","('num', '0')","('num', '0')","('num', '0')","('num', '0')"
+TC-NUM-05.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '3.14')","('num', '3.14')","('num', '3.14')","('num', '3.14')","('num', '3.14')","('num', '3.14')"
+TC-NUM-06.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '10000000000')","('num', '10000000000')","('num', '10000000000')","('num', '10000000000')","('num', '10000000000')","('num', '10000000000')"
+TC-NUM-07.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '100')","('num', '100')","('num', '100')","('num', '100')","('num', '100')","('num', '100')"
+TC-NUM-08.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '-0.0015')","('num', '-0.0015')","('num', '-0.0015')","('num', '-0.0015')","('num', '-0.0015')","('num', '-0.0015')"
+TC-NUM-09.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '9007199254740991')","('num', '9007199254740991')","('num', '9007199254740991')","('num', '9007199254740991')","('num', '9007199254740991')","('num', '9007199254740991')"
+TC-NUM-10.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '9007199254740992')","('num', '9007199254740992')","('num', '9007199254740992')","('num', '9007199254740992')","('num', '9007199254740992')","('num', '9007199254740992')"
+TC-NUM-11.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,YES,"('num', '9007199254740993')","('num', '9007199254740993')","('num', '9007199254740993')","('num', '9007199254740993')","('num', '9007199254740993')","('num', '9007199254740992')"
+TC-NUM-12.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,YES,"('num', '9223372036854775807')","('num', '9223372036854775807')","('num', '9223372036854775807')","('num', '9223372036854775807')","('num', '9223372036854775807')","('num', '9223372036854775808')"
+TC-NUM-13.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '9223372036854775808')","('num', '9223372036854775808')","('num', '9223372036854775808')","('num', '9223372036854775808')","('num', '9223372036854775808')","('num', '9223372036854775808')"
+TC-NUM-14.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,YES,"('num', '18446744073709551615')","('num', '18446744073709551615')","('num', '18446744073709551615')","('num', '18446744073709551615')","('num', '18446744073709551615')","('num', '18446744073709551616')"
+TC-NUM-15.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '18446744073709551616')","('num', '18446744073709551616')","('num', '18446744073709551616')","('num', '18446744073709551616')","('num', '18446744073709551616')","('num', '18446744073709551616')"
+TC-NUM-16.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '17976931348623157081452742373170435679807056752584499659891747680315726","('num', '17976931348623157081452742373170435679807056752584499659891747680315726","('num', '17976931348623157081452742373170435679807056752584499659891747680315726","('num', '17976931348623157081452742373170435679807056752584499659891747680315726","('num', '17976931348623157081452742373170435679807056752584499659891747680315726","('num', '17976931348623157081452742373170435679807056752584499659891747680315726"
+TC-NUM-17.json,ACCEPT,ACCEPT,REJECT,ACCEPT,ACCEPT,ACCEPT,YES,no,"('num', 'Infinity')","('num', 'Infinity')",JSONDecodeError,"('num', 'Infinity')","('num', 'Infinity')","('num', 'Infinity')"
+TC-NUM-18.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '5e-324')","('num', '5e-324')","('num', '5e-324')","('num', '5e-324')","('num', '5e-324')","('num', '5e-324')"
+TC-NUM-19.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"('num', '0')","('num', '0')","('num', '0')","('num', '0')","('num', '0')","('num', '0')"
+TC-NUM-20.json,REJECT,REJECT,REJECT,ACCEPT,REJECT,REJECT,YES,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,"('num', '1')",JSONDecodeError,SyntaxError
+TC-NUM-21.json,REJECT,REJECT,REJECT,ACCEPT,REJECT,REJECT,YES,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,"('num', '-1')",JSONDecodeError,SyntaxError
+TC-NUM-22.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-NUM-23.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-NUM-24.json,REJECT,REJECT,REJECT,ACCEPT,REJECT,REJECT,YES,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,"('num', '1')",JSONDecodeError,SyntaxError
+TC-NUM-25.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-NUM-26.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-NUM-27.json,ACCEPT,REJECT,REJECT,ACCEPT,ACCEPT,REJECT,YES,no,"('num', 'NaN')",JSONDecodeError,JSONDecodeError,"('num', 'NaN')","('num', 'NaN')",SyntaxError
+TC-NUM-28.json,ACCEPT,REJECT,REJECT,ACCEPT,ACCEPT,REJECT,YES,no,"('num', 'Infinity')",JSONDecodeError,JSONDecodeError,"('num', 'Infinity')","('num', 'Infinity')",SyntaxError
+TC-NUM-29.json,ACCEPT,REJECT,REJECT,ACCEPT,ACCEPT,REJECT,YES,no,"('num', '-Infinity')",JSONDecodeError,JSONDecodeError,"('num', '-Infinity')","('num', '-Infinity')",SyntaxError
+TC-NUM-30.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-NUM-31.json,REJECT,REJECT,REJECT,ACCEPT,REJECT,REJECT,YES,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,"('num', '0')",JSONDecodeError,SyntaxError
+TC-STC-01.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,[],[],[],[],[],[]
+TC-STC-02.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"[('num', '1'), 'a', True, None]","[('num', '1'), 'a', True, None]","[('num', '1'), 'a', True, None]","[('num', '1'), 'a', True, None]","[('num', '1'), 'a', True, None]","[('num', '1'), 'a', True, None]"
+TC-STC-03.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,{},{},{},{},{},{}
+TC-STC-04.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"{'a': ('num', '1'), 'b': ('num', '2')}","{'a': ('num', '1'), 'b': ('num', '2')}","{'a': ('num', '1'), 'b': ('num', '2')}","{'a': ('num', '1'), 'b': ('num', '2')}","{'a': ('num', '1'), 'b': ('num', '2')}","{'a': ('num', '1'), 'b': ('num', '2')}"
+TC-STC-05.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"{'a': [('num', '1'), {'b': ('num', '2')}]}","{'a': [('num', '1'), {'b': ('num', '2')}]}","{'a': [('num', '1'), {'b': ('num', '2')}]}","{'a': [('num', '1'), {'b': ('num', '2')}]}","{'a': [('num', '1'), {'b': ('num', '2')}]}","{'a': [('num', '1'), {'b': ('num', '2')}]}"
+TC-STC-06.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"{'': ('num', '1')}","{'': ('num', '1')}","{'': ('num', '1')}","{'': ('num', '1')}","{'': ('num', '1')}","{'': ('num', '1')}"
+TC-STC-07.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"{'a': ('num', '2')}","{'a': ('num', '2')}","{'a': ('num', '2')}","{'a': ('num', '2')}","{'a': ('num', '2')}","{'a': ('num', '2')}"
+TC-STC-08.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STC-09.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STC-10.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STC-11.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STC-12.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STC-13.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STC-14.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STC-15.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,REJECT,ACCEPT,YES,no,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,RecursionError,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[
+TC-STC-16.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,REJECT,ACCEPT,YES,no,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,RecursionError,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[
+TC-STC-17.json,ACCEPT,ACCEPT,REJECT,REJECT,REJECT,ACCEPT,YES,no,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[,JSONDecodeError,JSONDecodeError,RecursionError,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[
+TC-STC-18.json,REJECT,REJECT,REJECT,REJECT,REJECT,ACCEPT,YES,no,RecursionError,RecursionError,JSONDecodeError,JSONDecodeError,RecursionError,[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[
+TC-STR-01.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,'','','','','',''
+TC-STR-02.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,'abc','abc','abc','abc','abc','abc'
+TC-STR-03.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,"'""\\/\x08\x0c\n\r\t'","'""\\/\x08\x0c\n\r\t'","'""\\/\x08\x0c\n\r\t'","'""\\/\x08\x0c\n\r\t'","'""\\/\x08\x0c\n\r\t'","'""\\/\x08\x0c\n\r\t'"
+TC-STR-04.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,'A','A','A','A','A','A'
+TC-STR-05.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,'привіт','привіт','привіт','привіт','привіт','привіт'
+TC-STR-06.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,'𝄞','𝄞','𝄞','𝄞','𝄞','𝄞'
+TC-STR-07.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,'😀','😀','😀','😀','😀','😀'
+TC-STR-08.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,'\x7f','\x7f','\x7f','\x7f','\x7f','\x7f'
+TC-STR-09.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STR-10.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STR-11.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STR-12.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STR-13.json,REJECT,REJECT,REJECT,REJECT,REJECT,REJECT,no,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,JSONDecodeError,SyntaxError
+TC-STR-14.json,REJECT,REJECT,REJECT,ACCEPT,REJECT,REJECT,YES,no,JSONDecodeError,JSONDecodeError,JSONDecodeError,'\x1f',JSONDecodeError,SyntaxError
+TC-STR-15.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,' ',' ',' ',' ',' ',' '
+TC-STR-16.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,'\ud7ff','\ud7ff','\ud7ff','\ud7ff','\ud7ff','\ud7ff'
+TC-STR-17.json,ACCEPT,ACCEPT,REJECT,ACCEPT,REJECT,ACCEPT,YES,no,'\ud800','\ud800',JSONDecodeError,'\ud800',JSONDecodeError,'\ud800'
+TC-STR-18.json,ACCEPT,ACCEPT,REJECT,ACCEPT,REJECT,ACCEPT,YES,no,'\udfff','\udfff',JSONDecodeError,'\udfff',JSONDecodeError,'\udfff'
+TC-STR-19.json,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,ACCEPT,no,no,'\ue000','\ue000','\ue000','\ue000','\ue000','\ue000'
