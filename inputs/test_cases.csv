@@ -1,0 +1,32 @@
+id;group;class;technique;input;expected;note
+TC-NUM-01;numbers;V1 додатне ціле;EP;42;ACCEPT;
+TC-NUM-02;numbers;V2 від'ємне ціле;EP;-42;ACCEPT;
+TC-NUM-03;numbers;V3 нуль;EP;0;ACCEPT;
+TC-NUM-04;numbers;V4 від'ємний нуль;EP;-0;ACCEPT;
+TC-NUM-05;numbers;V5 дробове;EP;3.14;ACCEPT;
+TC-NUM-06;numbers;V6 експонента з малою e;EP;1e10;ACCEPT;
+TC-NUM-07;numbers;V7 експонента з великою E і знаком +;EP;1E+2;ACCEPT;
+TC-NUM-08;numbers;V8 від'ємна експонента;EP;-1.5e-3;ACCEPT;
+TC-NUM-09;numbers;B1 межа 2^53;BVA;9007199254740991;ACCEPT;2^53-1
+TC-NUM-10;numbers;B1 межа 2^53;BVA;9007199254740992;IMPL;2^53
+TC-NUM-11;numbers;B1 межа 2^53;BVA;9007199254740993;IMPL;2^53+1
+TC-NUM-12;numbers;B2 межа int64;BVA;9223372036854775807;IMPL;2^63-1
+TC-NUM-13;numbers;B2 межа int64;BVA;9223372036854775808;IMPL;2^63
+TC-NUM-14;numbers;B3 межа uint64;BVA;18446744073709551615;IMPL;2^64-1
+TC-NUM-15;numbers;B3 межа uint64;BVA;18446744073709551616;IMPL;2^64
+TC-NUM-16;numbers;B4 max double;BVA;1.7976931348623157e308;ACCEPT;найбільший double
+TC-NUM-17;numbers;B4 max double;BVA;1.8e308;IMPL;переповнення
+TC-NUM-18;numbers;B5 min double;BVA;5e-324;ACCEPT;найменший додатний double
+TC-NUM-19;numbers;B5 min double;BVA;1e-400;IMPL;антипереповнення
+TC-NUM-20;numbers;N1 провідний нуль;EP;01;REJECT;
+TC-NUM-21;numbers;N2 провідний нуль після мінуса;EP;-01;REJECT;
+TC-NUM-22;numbers;N3 знак плюс;EP;+1;REJECT;
+TC-NUM-23;numbers;N4 немає цілої частини;EP;.5;REJECT;
+TC-NUM-24;numbers;N5 немає дробової частини;EP;1.;REJECT;
+TC-NUM-25;numbers;N6 немає показника експоненти;EP;1e;REJECT;
+TC-NUM-26;numbers;N7 знак без показника експоненти;EP;1e+;REJECT;
+TC-NUM-27;numbers;N8 не-число;EP;NaN;REJECT;
+TC-NUM-28;numbers;N9 нескінченність;EP;Infinity;REJECT;
+TC-NUM-29;numbers;N10 від'ємна нескінченність;EP;-Infinity;REJECT;
+TC-NUM-30;numbers;N11 шістнадцятковий запис;EP;0x1F;REJECT;
+TC-NUM-31;numbers;N12 лише знак;EP;-;REJECT;
