@@ -1,4 +1,18 @@
+import json
 import math
+
+import orjson
+import rapidjson
+import simplejson
+import ujson
+
+PYTHON_PARSERS = {
+    "json": json.loads,
+    "simplejson": simplejson.loads,
+    "orjson": orjson.loads,
+    "ujson": ujson.loads,
+    "rapidjson": rapidjson.loads,
+}
 
 
 def decode_node(value):
@@ -29,3 +43,11 @@ def normalize(value):
             return ("num", str(int(value)))
         return ("num", repr(value))
     return ("unknown", repr(value))
+
+
+def run_python(name, data):
+    try:
+        value = PYTHON_PARSERS[name](data)
+    except Exception as e:
+        return {"status": "REJECT", "error": type(e).__name__}
+    return {"status": "ACCEPT", "value": repr(normalize(value))}
