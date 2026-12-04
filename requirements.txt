@@ -1,0 +1,4 @@
+orjson==3.13.0
+python-rapidjson==1.26
+simplejson==4.3.0
+ujson==6.1.0
