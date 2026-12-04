@@ -30,3 +30,57 @@ TC-NUM-28;numbers;N9 нескінченність;EP;Infinity;REJECT;
 TC-NUM-29;numbers;N10 від'ємна нескінченність;EP;-Infinity;REJECT;
 TC-NUM-30;numbers;N11 шістнадцятковий запис;EP;0x1F;REJECT;
 TC-NUM-31;numbers;N12 лише знак;EP;-;REJECT;
+TC-STR-01;strings;V1 порожній рядок;EP;"";ACCEPT;
+TC-STR-02;strings;V2 рядок ASCII;EP;"abc";ACCEPT;
+TC-STR-03;strings;V3 двосимвольні екранування;EP;"\"\\\/\b\f\n\r\t";ACCEPT;усі 8 дозволених
+TC-STR-04;strings;V4 екранування \uXXXX;EP;"\u0041";ACCEPT;літера A
+TC-STR-05;strings;V5 багатобайтовий UTF-8;EP;"привіт";ACCEPT;кирилиця напряму
+TC-STR-06;strings;V6 символ поза BMP через surrogate-пару;EP;"\uD834\uDD1E";ACCEPT;U+1D11E
+TC-STR-07;strings;V7 символ поза BMP напряму;EP;"😀";ACCEPT;емодзі
+TC-STR-08;strings;V8 символ DEL без екранування;EP;@hex:22 7F 22;ACCEPT;DEL не вважається керівним у JSON
+TC-STR-09;strings;N1 одинарні лапки;EP;'abc';REJECT;
+TC-STR-10;strings;N2 незакритий рядок;EP;"abc;REJECT;
+TC-STR-11;strings;N3 недопустиме екранування;EP;"\x41";REJECT;
+TC-STR-12;strings;N4 неповне \u-екранування;EP;"\u12";REJECT;
+TC-STR-13;strings;B1 межа керівних символів;BVA;@hex:22 00 22;REJECT;U+0000 нижня межа діапазону
+TC-STR-14;strings;B1 межа керівних символів;BVA;@hex:22 1F 22;REJECT;U+001F верхня межа діапазону
+TC-STR-15;strings;B1 межа керівних символів;BVA;@hex:22 20 22;ACCEPT;U+0020 пробіл за межею
+TC-STR-16;strings;B2 межа surrogate-діапазону;BVA;"\uD7FF";ACCEPT;перед діапазоном
+TC-STR-17;strings;B2 межа surrogate-діапазону;BVA;"\uD800";IMPL;початок діапазону
+TC-STR-18;strings;B2 межа surrogate-діапазону;BVA;"\uDFFF";IMPL;кінець діапазону
+TC-STR-19;strings;B2 межа surrogate-діапазону;BVA;"\uE000";ACCEPT;після діапазону
+TC-STC-01;structure;V1 порожній масив;EP;[];ACCEPT;
+TC-STC-02;structure;V2 масив різних типів;EP;[1,"a",true,null];ACCEPT;
+TC-STC-03;structure;V3 порожній об'єкт;EP;{};ACCEPT;
+TC-STC-04;structure;V4 об'єкт з кількома парами;EP;{"a":1,"b":2};ACCEPT;
+TC-STC-05;structure;V5 вкладені структури;EP;{"a":[1,{"b":2}]};ACCEPT;
+TC-STC-06;structure;V6 порожній ключ;EP;{"":1};ACCEPT;
+TC-STC-07;structure;I1 дублікати ключів;EP;{"a":1,"a":2};IMPL;RFC: імена SHOULD бути унікальними
+TC-STC-08;structure;N1 кома в кінці масиву;EP;[1,2,];REJECT;
+TC-STC-09;structure;N2 кома в кінці об'єкта;EP;{"a":1,};REJECT;
+TC-STC-10;structure;N3 ключ не в лапках;EP;{a:1};REJECT;
+TC-STC-11;structure;N4 немає двокрапки;EP;{"a" 1};REJECT;
+TC-STC-12;structure;N5 незакрита дужка;EP;[1,2;REJECT;
+TC-STC-13;structure;N6 зайві дані після значення;EP;[1]x;REJECT;
+TC-STC-14;structure;N7 коментар;EP;[1 /* c */];REJECT;
+TC-STC-15;structure;B1 межа глибини 1024;BVA;@depth:1023;IMPL;RFC дозволяє обмежувати глибину
+TC-STC-16;structure;B1 межа глибини 1024;BVA;@depth:1024;IMPL;
+TC-STC-17;structure;B1 межа глибини 1024;BVA;@depth:1025;IMPL;
+TC-STC-18;structure;B1 межа глибини 1024;BVA;@depth:10000;IMPL;далеко за межею
+TC-LIT-01;literals;V1 true;EP;true;ACCEPT;
+TC-LIT-02;literals;V2 false;EP;false;ACCEPT;
+TC-LIT-03;literals;V3 null;EP;null;ACCEPT;
+TC-LIT-04;literals;V4 дозволені пробільні символи;EP;@hex:20 09 0A 0D 5B 31 5D 20 09 0A 0D;ACCEPT;пробіл таб LF CR навколо [1]
+TC-LIT-05;literals;N1 неправильний регістр;EP;True;REJECT;
+TC-LIT-06;literals;N2 неповний літерал;EP;tru;REJECT;
+TC-LIT-07;literals;N3 керівний символ як пробіл;EP;@hex:0C 5B 31 5D;REJECT;form feed перед [1]
+TC-LIT-08;literals;N4 Unicode-пробіл;EP;@hex:C2 A0 5B 31 5D;REJECT;нерозривний пробіл перед [1]
+TC-LIT-09;literals;N5 порожній вхід;EP;@hex:;REJECT;
+TC-LIT-10;literals;N6 лише пробіл;EP;@hex:20;REJECT;
+TC-ENC-01;encoding;I1 BOM UTF-8;EP;@hex:EF BB BF 5B 31 5D;IMPL;RFC: парсер MAY ігнорувати BOM
+TC-ENC-02;encoding;I2 недопустимий байт у рядку;EP;@hex:22 FF 22;IMPL;
+TC-ENC-03;encoding;I3 обрізана багатобайтова послідовність;EP;@hex:22 D0 22;IMPL;
+TC-ENC-04;encoding;I4 надлишкове кодування (overlong);EP;@hex:22 C0 AF 22;IMPL;overlong-запис символу /
+TC-ENC-05;encoding;I5 surrogate закодований у UTF-8;EP;@hex:22 ED A0 80 22;IMPL;
+TC-ENC-06;encoding;I6 UTF-16LE без BOM;EP;@hex:5B 00 31 00 5D 00;IMPL;[1] у UTF-16
+TC-ENC-07;encoding;N1 недопустимий байт поза рядком;EP;@hex:FF;REJECT;
