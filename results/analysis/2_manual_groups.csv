@@ -1,0 +1,6 @@
+group,cases,with_diff,percent
+encoding,7,6,85.7%
+literals,10,0,0.0%
+numbers,31,11,35.5%
+structure,18,4,22.2%
+strings,19,3,15.8%

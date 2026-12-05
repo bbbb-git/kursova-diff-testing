@@ -1,0 +1,7 @@
+set,expected,inputs,with_diff,percent
+manual,ACCEPT,32,0,0.0%
+manual,REJECT,32,8,25.0%
+manual,IMPL,21,16,76.2%
+jsontestsuite,ACCEPT,95,0,0.0%
+jsontestsuite,REJECT,188,18,9.6%
+jsontestsuite,IMPL,35,31,88.6%

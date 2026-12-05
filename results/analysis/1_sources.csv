@@ -1,0 +1,4 @@
+set,inputs,level1,level2,with_diff,percent,patterns,unique_patterns
+manual,85,21,4,24,28.2%,10,3
+jsontestsuite,318,47,3,49,15.4%,8,1
+mutated,3000,98,0,98,3.3%,3,0

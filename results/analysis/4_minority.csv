@@ -1,0 +1,7 @@
+parser,manual,jsontestsuite,mutated,total
+json,2,4,0,6
+simplejson,1,1,0,2
+orjson,3,15,25,43
+ujson,5,13,18,36
+rapidjson,4,17,25,46
+node,4,9,55,68
