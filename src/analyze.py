@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 OUT_DIR = RESULTS / "analysis"
 CASES_FILE = ROOT / "inputs" / "test_cases.csv"
+REQ_FILE = ROOT / "inputs" / "requirements.csv"
 SETS = ["manual", "jsontestsuite", "mutated"]
 JTS_EXPECTED = {"y": "ACCEPT", "n": "REJECT", "i": "IMPL"}
 
@@ -36,6 +37,11 @@ def load_cases():
         return {row["id"]: row for row in reader}
 
 
+def load_requirements():
+    with REQ_FILE.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f, delimiter=";", quoting=csv.QUOTE_NONE))
+
+    
 def has_diff(row):
     return row["level1"] == "YES" or row["level2"] == "YES"
 
@@ -192,6 +198,19 @@ def main():
     by_category = Counter(t[6] for t in triage)
     save("8_categories", ["category", "inputs", "percent"],
          [[c, n, f"{n / len(triage):.1%}"] for c, n in by_category.most_common()])
+
+    manual_causes = {t[1].removesuffix(".json"): t[5] for t in triage if t[0] == "manual"}
+    rows = []
+    for req in load_requirements():
+        ids = [cid for cid, c in cases.items() if c["req"] == req["id"]]
+        found = sorted({manual_causes[cid] for cid in ids if cid in manual_causes})
+        with_diff = sum(cid in manual_causes for cid in ids)
+        rows.append([req["id"], req["section"], req["type"], req["issue"],
+                     len(ids), with_diff, " ".join(found) or "-"])
+    save("9_traceability",
+         ["req", "section", "type", "issue", "test_cases", "with_diff", "causes"], rows)
+    covered = sum(r[4] > 0 for r in rows)
+    print(f"Вимог, покритих тест-кейсами: {covered} з {len(rows)}")
 
     print(f"\nТаблиці збережено в {OUT_DIR}")
 
