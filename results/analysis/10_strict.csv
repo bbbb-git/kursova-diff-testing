@@ -1,0 +1,4 @@
+set,inputs,passed,passed_with_diff,blocked,blocked_with_diff,blocked_all_accept
+manual,85,33,0,52,24,4
+jsontestsuite,318,96,0,222,49,3
+mutated,3000,419,0,2581,98,5
