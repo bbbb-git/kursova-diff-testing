@@ -1,4 +1,5 @@
 import csv
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -10,6 +11,18 @@ OUT_DIR = RESULTS / "analysis"
 CASES_FILE = ROOT / "inputs" / "test_cases.csv"
 SETS = ["manual", "jsontestsuite", "mutated"]
 JTS_EXPECTED = {"y": "ACCEPT", "n": "REJECT", "i": "IMPL"}
+
+CAUSES = {
+    "K1": ("ujson приймає некоректний синтаксис", "дефект реалізації"),
+    "K2": ("NaN / Infinity як розширення", "задокументоване розширення"),
+    "K3": ("автовизначення кодування (BOM, UTF-16, surrogate у UTF-8)", "сіра зона стандарту"),
+    "K4": ("заміна битих байтів UTF-8 у Node.js", "особливість платформи"),
+    "K5": ("самотній surrogate у \\u-екрануванні", "сіра зона стандарту"),
+    "K6": ("ліміт глибини вкладеності", "сіра зона стандарту"),
+    "K7": ("переповнення числа", "сіра зона стандарту"),
+    "K8": ("втрата точності великих цілих", "обмеження типу даних"),
+}
+NAN_PARSERS = {"json", "ujson", "rapidjson"}
 
 
 def load_results(name):
@@ -47,6 +60,43 @@ def expected(set_name, row, cases):
     if set_name == "jsontestsuite":
         return JTS_EXPECTED.get(row["file"][0])
     return None
+
+
+def is_utf8(data):
+    try:
+        data.decode("utf-8")
+        return True
+    except UnicodeDecodeError:
+        return False
+
+
+def overflows(data):
+    for token in re.findall(rb"-?\d+(?:\.\d+)?[eE][+-]?\d+", data):
+        if abs(float(token)) == float("inf"):
+            return True
+    return False
+
+
+def classify(row, data):
+    accepted = {p for p in ALL_PARSERS if row[p] == "ACCEPT"}
+    if data.startswith(b"[" * 1000):
+        return "K6"
+    if row["level1"] == "no" and row["level2"] == "YES":
+        return "K8"
+    if accepted == {"ujson"}:
+        return "K1"
+    if accepted <= NAN_PARSERS and re.search(rb"nan|inf", data, re.IGNORECASE):
+        return "K2"
+    if data.startswith((b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff")) or b"\x00" in data \
+            or re.search(rb"\xed[\xa0-\xbf]", data):
+        return "K3"
+    if accepted == {"node"} and not is_utf8(data):
+        return "K4"
+    if re.search(rb"\\u[dD][89a-fA-F][0-9a-fA-F]{2}", data):
+        return "K5"
+    if overflows(data):
+        return "K7"
+    return "??"
 
 
 def save(name, header, rows):
@@ -116,6 +166,32 @@ def main():
          ["parser", "manual_accepts_invalid", "manual_rejects_valid",
           "jts_accepts_invalid", "jts_rejects_valid"],
          rows)
+
+    triage = []
+    for s in SETS:
+        for r in data[s]:
+            if has_diff(r):
+                cause = classify(r, (ROOT / "inputs" / s / r["file"]).read_bytes())
+                accepted = " ".join(p for p in ALL_PARSERS if r[p] == "ACCEPT") or "-"
+                triage.append([s, r["file"], r["level1"], r["level2"], accepted, cause,
+                               CAUSES.get(cause, ("НЕ КЛАСИФІКОВАНО", "?"))[1]])
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    with (OUT_DIR / "6_triage.csv").open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["set", "file", "level1", "level2", "accepted_by", "cause", "category"])
+        writer.writerows(triage)
+    print(f"\n=== 6_triage === {len(triage)} входів з розбіжностями -> {OUT_DIR / '6_triage.csv'}")
+
+    by_cause = Counter((t[0], t[5]) for t in triage)
+    rows = [[k, CAUSES[k][0], CAUSES[k][1], *(by_cause[(s, k)] for s in SETS),
+             sum(by_cause[(s, k)] for s in SETS)] for k in CAUSES]
+    unclassified = sum(t[5] == "??" for t in triage)
+    rows.append(["??", "НЕ КЛАСИФІКОВАНО", "-", *(by_cause[(s, "??")] for s in SETS), unclassified])
+    save("7_causes", ["cause", "description", "category", *SETS, "total"], rows)
+
+    by_category = Counter(t[6] for t in triage)
+    save("8_categories", ["category", "inputs", "percent"],
+         [[c, n, f"{n / len(triage):.1%}"] for c, n in by_category.most_common()])
 
     print(f"\nТаблиці збережено в {OUT_DIR}")
 
