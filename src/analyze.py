@@ -14,7 +14,7 @@ SETS = ["manual", "jsontestsuite", "mutated"]
 JTS_EXPECTED = {"y": "ACCEPT", "n": "REJECT", "i": "IMPL"}
 
 CAUSES = {
-    "K1": ("ujson приймає некоректний синтаксис", "дефект реалізації"),
+    "K1": ("ujson вигадує значення з «-» без цифр", "дефект реалізації"),
     "K2": ("NaN / Infinity як розширення", "задокументоване розширення"),
     "K3": ("автовизначення кодування (BOM, UTF-16, surrogate у UTF-8)", "сіра зона стандарту"),
     "K4": ("заміна битих байтів UTF-8 у Node.js", "особливість платформи"),
@@ -22,8 +22,10 @@ CAUSES = {
     "K6": ("ліміт глибини вкладеності", "сіра зона стандарту"),
     "K7": ("переповнення числа", "сіра зона стандарту"),
     "K8": ("втрата точності великих цілих", "обмеження типу даних"),
+    "K9": ("ujson приймає некоректний синтаксис", "незадокументоване розширення"),
 }
 NAN_PARSERS = {"json", "ujson", "rapidjson"}
+LONE_MINUS = re.compile(rb"(^|[\[\s,:])-(\s*[\]},]|$)")
 
 
 def load_results(name):
@@ -90,7 +92,7 @@ def classify(row, data):
     if row["level1"] == "no" and row["level2"] == "YES":
         return "K8"
     if accepted == {"ujson"}:
-        return "K1"
+        return "K1" if LONE_MINUS.search(data) else "K9"
     if accepted <= NAN_PARSERS and re.search(rb"nan|inf", data, re.IGNORECASE):
         return "K2"
     if data.startswith((b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff")) or b"\x00" in data \

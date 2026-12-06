@@ -9,9 +9,9 @@ manual,TC-NUM-11.json,no,YES,json simplejson orjson ujson rapidjson node,K8,об
 manual,TC-NUM-12.json,no,YES,json simplejson orjson ujson rapidjson node,K8,обмеження типу даних
 manual,TC-NUM-14.json,no,YES,json simplejson orjson ujson rapidjson node,K8,обмеження типу даних
 manual,TC-NUM-17.json,YES,no,json simplejson ujson rapidjson node,K7,сіра зона стандарту
-manual,TC-NUM-20.json,YES,no,ujson,K1,дефект реалізації
-manual,TC-NUM-21.json,YES,no,ujson,K1,дефект реалізації
-manual,TC-NUM-24.json,YES,no,ujson,K1,дефект реалізації
+manual,TC-NUM-20.json,YES,no,ujson,K9,незадокументоване розширення
+manual,TC-NUM-21.json,YES,no,ujson,K9,незадокументоване розширення
+manual,TC-NUM-24.json,YES,no,ujson,K9,незадокументоване розширення
 manual,TC-NUM-27.json,YES,no,json ujson rapidjson,K2,задокументоване розширення
 manual,TC-NUM-28.json,YES,no,json ujson rapidjson,K2,задокументоване розширення
 manual,TC-NUM-29.json,YES,no,json ujson rapidjson,K2,задокументоване розширення
@@ -20,7 +20,7 @@ manual,TC-STC-15.json,YES,no,json simplejson orjson ujson node,K6,сіра зо�
 manual,TC-STC-16.json,YES,no,json simplejson orjson ujson node,K6,сіра зона стандарту
 manual,TC-STC-17.json,YES,no,json simplejson node,K6,сіра зона стандарту
 manual,TC-STC-18.json,YES,no,node,K6,сіра зона стандарту
-manual,TC-STR-14.json,YES,no,ujson,K1,дефект реалізації
+manual,TC-STR-14.json,YES,no,ujson,K9,незадокументоване розширення
 manual,TC-STR-17.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 manual,TC-STR-18.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 jsontestsuite,i_number_huge_exp.json,YES,no,json simplejson ujson node,K7,сіра зона стандарту
@@ -55,37 +55,37 @@ jsontestsuite,i_string_utf16BE_no_BOM.json,YES,no,json,K3,сіра зона ст
 jsontestsuite,i_string_utf16LE_no_BOM.json,YES,no,json,K3,сіра зона стандарту
 jsontestsuite,i_structure_UTF-8_BOM_empty_object.json,YES,no,json simplejson,K3,сіра зона стандарту
 jsontestsuite,n_array_just_minus.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_number_-01.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_number_-2..json,YES,no,ujson,K1,дефект реалізації
+jsontestsuite,n_number_-01.json,YES,no,ujson,K9,незадокументоване розширення
+jsontestsuite,n_number_-2..json,YES,no,ujson,K9,незадокументоване розширення
 jsontestsuite,n_number_-NaN.json,YES,no,rapidjson,K2,задокументоване розширення
-jsontestsuite,n_number_0.e1.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_number_2.e+3.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_number_2.e-3.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_number_2.e3.json,YES,no,ujson,K1,дефект реалізації
+jsontestsuite,n_number_0.e1.json,YES,no,ujson,K9,незадокументоване розширення
+jsontestsuite,n_number_2.e+3.json,YES,no,ujson,K9,незадокументоване розширення
+jsontestsuite,n_number_2.e-3.json,YES,no,ujson,K9,незадокументоване розширення
+jsontestsuite,n_number_2.e3.json,YES,no,ujson,K9,незадокументоване розширення
 jsontestsuite,n_number_Inf.json,YES,no,rapidjson,K2,задокументоване розширення
 jsontestsuite,n_number_NaN.json,YES,no,json ujson rapidjson,K2,задокументоване розширення
 jsontestsuite,n_number_infinity.json,YES,no,json ujson rapidjson,K2,задокументоване розширення
 jsontestsuite,n_number_minus_infinity.json,YES,no,json ujson rapidjson,K2,задокументоване розширення
-jsontestsuite,n_number_neg_int_starting_with_zero.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_number_neg_real_without_int_part.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_number_real_without_fractional_part.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_number_with_leading_zero.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_string_unescaped_newline.json,YES,no,ujson,K1,дефект реалізації
-jsontestsuite,n_string_unescaped_tab.json,YES,no,ujson,K1,дефект реалізації
+jsontestsuite,n_number_neg_int_starting_with_zero.json,YES,no,ujson,K9,незадокументоване розширення
+jsontestsuite,n_number_neg_real_without_int_part.json,YES,no,ujson,K9,незадокументоване розширення
+jsontestsuite,n_number_real_without_fractional_part.json,YES,no,ujson,K9,незадокументоване розширення
+jsontestsuite,n_number_with_leading_zero.json,YES,no,ujson,K9,незадокументоване розширення
+jsontestsuite,n_string_unescaped_newline.json,YES,no,ujson,K9,незадокументоване розширення
+jsontestsuite,n_string_unescaped_tab.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-00004.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00025.json,YES,no,node,K4,особливість платформи
-mutated,MUT-00059.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-00059.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-00086.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-00133.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00139.json,YES,no,node,K4,особливість платформи
-mutated,MUT-00176.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-00176.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-00207.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00238.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00344.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00355.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00409.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00410.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
-mutated,MUT-00432.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-00432.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-00448.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00490.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-00518.json,YES,no,node,K4,особливість платформи
@@ -100,27 +100,27 @@ mutated,MUT-00670.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00742.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-00766.json,YES,no,node,K4,особливість платформи
 mutated,MUT-00809.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
-mutated,MUT-00843.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-00843.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-00870.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-00952.json,YES,no,node,K4,особливість платформи
-mutated,MUT-01011.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-01011.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-01025.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01047.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01082.json,YES,no,node,K4,особливість платформи
-mutated,MUT-01085.json,YES,no,ujson,K1,дефект реалізації
-mutated,MUT-01119.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-01085.json,YES,no,ujson,K9,незадокументоване розширення
+mutated,MUT-01119.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-01135.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-01167.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-01177.json,YES,no,node,K4,особливість платформи
-mutated,MUT-01200.json,YES,no,ujson,K1,дефект реалізації
-mutated,MUT-01258.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-01200.json,YES,no,ujson,K9,незадокументоване розширення
+mutated,MUT-01258.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-01286.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-01319.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01350.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01359.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01427.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01438.json,YES,no,node,K4,особливість платформи
-mutated,MUT-01440.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-01440.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-01450.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-01502.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-01519.json,YES,no,node,K4,особливість платформи
@@ -128,10 +128,10 @@ mutated,MUT-01540.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01545.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-01557.json,YES,no,ujson,K1,дефект реалізації
 mutated,MUT-01565.json,YES,no,node,K4,особливість платформи
-mutated,MUT-01641.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-01641.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-01651.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01682.json,YES,no,node,K4,особливість платформи
-mutated,MUT-01716.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-01716.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-01736.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01751.json,YES,no,node,K4,особливість платформи
 mutated,MUT-01769.json,YES,no,node,K4,особливість платформи
@@ -143,9 +143,9 @@ mutated,MUT-01918.json,YES,no,json simplejson ujson node,K5,сіра зона с
 mutated,MUT-02053.json,YES,no,node,K4,особливість платформи
 mutated,MUT-02088.json,YES,no,node,K4,особливість платформи
 mutated,MUT-02090.json,YES,no,node,K4,особливість платформи
-mutated,MUT-02117.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-02117.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-02152.json,YES,no,node,K4,особливість платформи
-mutated,MUT-02166.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-02166.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-02180.json,YES,no,node,K4,особливість платформи
 mutated,MUT-02186.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-02235.json,YES,no,node,K4,особливість платформи
@@ -161,12 +161,12 @@ mutated,MUT-02682.json,YES,no,json simplejson ujson node,K5,сіра зона с
 mutated,MUT-02735.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-02753.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-02760.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
-mutated,MUT-02766.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-02766.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-02791.json,YES,no,node,K4,особливість платформи
 mutated,MUT-02807.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-02846.json,YES,no,node,K4,особливість платформи
 mutated,MUT-02863.json,YES,no,node,K4,особливість платформи
-mutated,MUT-02895.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-02895.json,YES,no,ujson,K9,незадокументоване розширення
 mutated,MUT-02911.json,YES,no,json simplejson ujson node,K5,сіра зона стандарту
 mutated,MUT-02992.json,YES,no,node,K4,особливість платформи
-mutated,MUT-02994.json,YES,no,ujson,K1,дефект реалізації
+mutated,MUT-02994.json,YES,no,ujson,K9,незадокументоване розширення

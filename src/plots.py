@@ -163,7 +163,7 @@ def main():
     sources()
     categories()
     stacked(read("7_causes")[:-1], lambda r: f'{r["cause"]}  {r["description"]}',
-            "Кількість входів з розбіжністю", "fig_causes", "lower right", height=4.8)
+            "Кількість входів з розбіжністю", "fig_causes", "upper right", height=4.8)
     stacked(read("4_minority"), lambda r: r["parser"],
             "Скільки разів парсер опинявся в меншості", "fig_minority", "upper right")
     conformance()
