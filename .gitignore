@@ -1,2 +1,3 @@
 .venv/
 inputs/mutated/
+__pycache__/
